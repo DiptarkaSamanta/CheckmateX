@@ -654,32 +654,43 @@ export const ChessdokuCanvas3D: React.FC<ChessdokuCanvas3DProps> = ({
       const activePiece = curDragging || curSelected;
       const hovered = sceneRef.current.hoveredCell;
 
-      // Update floating 3D ghost piece when dragging
-      if (curDragging) {
-        const key = `${curDragging.color}-${curDragging.type}`;
+      if (!hovered) {
+        if (sceneRef.current.ghostPieceMesh && !curDragging) {
+          sceneRef.current.ghostPieceMesh.visible = false;
+        }
+        return;
+      }
+      const { row, col } = hovered;
+      if (row < 0 || row >= size || col < 0 || col >= size) {
+        if (sceneRef.current.ghostPieceMesh && !curDragging) {
+          sceneRef.current.ghostPieceMesh.visible = false;
+        }
+        return;
+      }
+
+      const targetRegion = grid[row][col];
+      const { x, z } = getCellWorldPos(row, col, size);
+
+      // Show 3D chess piece preview directly on the hovered square during placement!
+      if (activePiece && targetRegion !== 'brick') {
+        const key = `${activePiece.color}-${activePiece.type}`;
         if (sceneRef.current.ghostPieceKey !== key || !sceneRef.current.ghostPieceMesh) {
           if (sceneRef.current.ghostPieceMesh) {
             scene.remove(sceneRef.current.ghostPieceMesh);
           }
           sceneRef.current.ghostPieceMesh = createChessPiece3D(
-            curDragging.type,
-            curDragging.color,
+            activePiece.type,
+            activePiece.color,
             true,
           );
           sceneRef.current.ghostPieceKey = key;
           scene.add(sceneRef.current.ghostPieceMesh);
         }
+        sceneRef.current.ghostPieceMesh.position.set(x, 0.34, z);
         sceneRef.current.ghostPieceMesh.visible = true;
       } else if (sceneRef.current.ghostPieceMesh) {
         sceneRef.current.ghostPieceMesh.visible = false;
       }
-
-      if (!hovered) return;
-      const { row, col } = hovered;
-      if (row < 0 || row >= size || col < 0 || col >= size) return;
-
-      const targetRegion = grid[row][col];
-      const { x, z } = getCellWorldPos(row, col, size);
 
       if (!activePiece) {
         // Subtle white hover frame when browsing the board
@@ -1065,16 +1076,6 @@ export const ChessdokuCanvas3D: React.FC<ChessdokuCanvas3DProps> = ({
   // Trigger preview update when selectedDockPiece or draggingPiece changes
   useEffect(() => {
     if (!sceneRef.current) return;
-    if (draggingPiece && sceneRef.current.ghostPieceMesh) {
-      // Update ghost position from draggingPiece client coords
-      const rect = sceneRef.current.renderer.domElement.getBoundingClientRect();
-      _mouse.x = ((draggingPiece.clientX - rect.left) / rect.width) * 2 - 1;
-      _mouse.y = -((draggingPiece.clientY - rect.top) / rect.height) * 2 + 1;
-      _raycaster.setFromCamera(_mouse, sceneRef.current.camera);
-      if (_raycaster.ray.intersectPlane(_plane, _intersectPt)) {
-        sceneRef.current.ghostPieceMesh.position.set(_intersectPt.x, 0.36, _intersectPt.z);
-      }
-    }
     sceneRef.current.updatePreview();
   }, [selectedDockPiece, draggingPiece]);
 

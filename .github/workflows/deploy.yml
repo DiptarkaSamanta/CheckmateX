@@ -1,4 +1,4 @@
-name: Deploy Static HTML to GitHub Pages
+name: Deploy CheckmateX to GitHub Pages
 
 on:
   push:
@@ -28,6 +28,8 @@ jobs:
 
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - name: Upload static HTML folder (./docs)
         uses: actions/upload-pages-artifact@v3
