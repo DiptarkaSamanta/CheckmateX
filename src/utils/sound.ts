@@ -1,6 +1,6 @@
-// Procedural Web Audio API sound effects + looping ChessDoku Theme music
+// Procedural Web Audio API sound effects + looping CheckmateX Theme music
 
-const THEME_MUSIC_URL = `${import.meta.env.BASE_URL}assets/aistudio/ChessDoku_Theme_345dbc74.mp3`;
+const THEME_MUSIC_URL = `${import.meta.env.BASE_URL}assets/aistudio/CheckmateX_Theme.mp3`;
 
 class SoundManager {
   private ctx: AudioContext | null = null;

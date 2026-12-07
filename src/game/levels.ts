@@ -74,10 +74,10 @@ const LEVEL_TITLES: string[] = [
   'Seven Territories', 'Prismatic Bridge', 'Refraction Logic', 'Glass Bastion', 'Spectrum Clash',
   'Obsidian Ring', 'Starlight Board', 'Sapphire Meridian', 'Ruby Sanctuary', 'Kingdom Conqueror',
   // World 5 (81-100)
-  'Grandmaster Expanse', 'Octagon Harmony', 'Imperial Bastion', 'Prismatic Symphony', 'Immortal Chessdoku',
+  'Grandmaster Expanse', 'Octagon Harmony', 'Imperial Bastion', 'Prismatic Symphony', 'Immortal CheckmateX',
   'Eight Armies', 'Sovereign’s Trial', 'Ultimate Labyrinth', 'Titan’s Chessboard', 'No Man’s Land',
   'Checkmate Odyssey', 'Infinity Grid', 'Quantum Gambit', 'Apex Deduction', 'Celestial Throne',
-  'Diamond Citadel', 'Grandmaster’s Seal', 'Eternal Arena', 'Omega Formation', 'Legend of Chessdoku',
+  'Diamond Citadel', 'Grandmaster’s Seal', 'Eternal Arena', 'Omega Formation', 'Legend of CheckmateX',
 ];
 
 function createAllBlueprints(): LevelBlueprint[] {

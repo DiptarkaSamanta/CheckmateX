@@ -1082,7 +1082,7 @@ export const ChessdokuCanvas3D: React.FC<ChessdokuCanvas3DProps> = ({
     <div
       ref={mountRef}
       className="w-full h-full relative cursor-grab active:cursor-grabbing"
-      aria-label="3D Chessdoku Interactive Board"
+      aria-label="3D CheckmateX Interactive Board"
     />
   );
 };

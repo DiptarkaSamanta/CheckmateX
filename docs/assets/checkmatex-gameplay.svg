@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7DD3FC" />
+      <stop offset="46%" stop-color="#E0F2FE" />
+      <stop offset="54%" stop-color="#FEF9C3" />
+      <stop offset="70%" stop-color="#BBF7D0" />
+      <stop offset="100%" stop-color="#FDE68A" />
+    </linearGradient>
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0F172A" flood-opacity="0.16" />
+    </filter>
+    <filter id="pieceShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.28" />
+    </filter>
+  </defs>
+
+  <!-- Cheerful Sunny Park Sky & Plaza Background -->
+  <rect width="1200" height="675" fill="url(#skyGrad)" />
+
+  <!-- Fluffy White Clouds -->
+  <g fill="#FFFFFF" opacity="0.93">
+    <circle cx="150" cy="125" r="34" />
+    <circle cx="190" cy="115" r="44" />
+    <circle cx="235" cy="125" r="32" />
+    <circle cx="980" cy="105" r="36" />
+    <circle cx="1025" cy="95" r="46" />
+    <circle cx="1070" cy="108" r="32" />
+  </g>
+
+  <!-- Park Hills & Trees -->
+  <ellipse cx="220" cy="445" rx="340" ry="70" fill="#86EFAC" />
+  <ellipse cx="980" cy="450" rx="360" ry="75" fill="#4ADE80" />
+  <ellipse cx="600" cy="560" rx="700" ry="130" fill="#FDE68A" />
+
+  <!-- Left Park Tree -->
+  <g transform="translate(115, 305)">
+    <rect x="-10" y="50" width="20" height="65" rx="6" fill="#92400E" />
+    <circle cx="0" cy="30" r="45" fill="#22C55E" />
+    <circle cx="-22" cy="42" r="32" fill="#4ADE80" />
+    <circle cx="22" cy="42" r="32" fill="#16A34A" />
+  </g>
+
+  <!-- Right Park Tree -->
+  <g transform="translate(1085, 300)">
+    <rect x="-10" y="50" width="20" height="68" rx="6" fill="#92400E" />
+    <circle cx="0" cy="28" r="46" fill="#22C55E" />
+    <circle cx="-24" cy="42" r="34" fill="#4ADE80" />
+    <circle cx="22" cy="42" r="34" fill="#16A34A" />
+  </g>
+
+  <!-- In-Game Top Navigation Header Bar -->
+  <rect x="0" y="0" width="1200" height="52" fill="#FFFBEB" stroke="#FDE68A" stroke-width="2" />
+  <text x="28" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="900">
+    <tspan fill="#059669">CHECK</tspan><tspan fill="#F59E0B">MATE</tspan><tspan fill="#2563EB">X</tspan>
+  </text>
+  <text x="455" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="800" fill="#B45309" text-decoration="underline">Active Board</text>
+  <text x="570" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#475569">100 Levels</text>
+  <text x="670" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#475569">Custom Arena</text>
+  <text x="790" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#475569">Piece Rules</text>
+  <rect x="1095" y="10" width="80" height="32" rx="8" fill="#FBBF24" />
+  <text x="1135" y="31" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" fill="#0F172A">✨ Hint</text>
+
+  <!-- In-Game Top-Center Level Spec & Hearts Pill + Status Banner -->
+  <rect x="370" y="64" width="460" height="32" rx="12" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.5" filter="url(#cardShadow)" />
+  <text x="600" y="85" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0F172A">
+    ‹   Lv 4: Brick Gate  ·  4×4  ·  Easy  ·  4/4 Placed  ·  ❤️❤️❤️   ›
+  </text>
+  <rect x="440" y="102" width="320" height="26" rx="8" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.5" />
+  <text x="600" y="119" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#065F46">
+    Emerald Bishop placed safely!
+  </text>
+
+  <!-- Center 3D Perspective Board Plinth -->
+  <g filter="url(#cardShadow)" transform="translate(600, 330)">
+    <!-- Outer Honey-Wood Rim -->
+    <polygon points="-310,15 -195,-145 195,-145 310,15 310,42 -310,42" fill="#B45309" />
+    <polygon points="-310,15 -195,-145 195,-145 310,15" fill="#F59E0B" stroke="#FDE68A" stroke-width="3" />
+    <!-- Inner White Board Frame -->
+    <polygon points="-282,5 -180,-132 180,-132 282,5" fill="#FFFFFF" />
+
+    <!-- 4x4 Perspective Color Territory Grid -->
+    <!-- Row 1 (Top) -->
+    <polygon points="-168,-122 -86,-122 -106,-92 -192,-92" fill="#22C55E" stroke="#FFFFFF" stroke-width="2" />
+    <polygon points="-82,-122 0,-122 -10,-92 -102,-92" fill="#22C55E" stroke="#FFFFFF" stroke-width="2" />
+    <polygon points="4,-122 86,-122 102,-92 -6,-92" fill="#FACC15" stroke="#FFFFFF" stroke-width="2" />
+    <polygon points="90,-122 168,-122 192,-92 106,-92" fill="#FACC15" stroke="#FFFFFF" stroke-width="2" />
+
+    <!-- Row 2 -->
+    <polygon points="-195,-88 -108,-88 -132,-52 -224,-52" fill="#22C55E" stroke="#FFFFFF" stroke-width="2" />
+    <polygon points="-104,-88 -12,-88 -24,-52 -128,-52" fill="#FACC15" stroke="#FFFFFF" stroke-width="2" />
+    <polygon points="-8,-88 104,-88 128,-52 -20,-52" fill="#D97706" stroke="#FFFFFF" stroke-width="2" />
+    <polygon points="108,-88 195,-88 224,-52 132,-52" fill="#3B82F6" stroke="#FFFFFF" stroke-width="2" />
+
+    <!-- Row 3 -->
+    <polygon points="-227,-48 -134,-48 -160,-6 -258,-6" fill="#EF4444" stroke="#FFFFFF" stroke-width="2" />
+    <polygon points="-130,-48 -26,-48 -38,-6 -156,-6" fill="#EF4444" stroke="#FFFFFF" stroke-width="2" />
+    <polygon points="-22,-48 130,-48 156,-6 -34,-6" fill="#A855F7" stroke="#FFFFFF" stroke-width="2" />
+    <polygon points="134,-48 227,-48 258,-6 160,-6" fill="#3B82F6" stroke="#FFFFFF" stroke-width="2" />
+
+    <!-- 3D Terracotta Brick Wall Block -->
+    <g transform="translate(52, -72)">
+      <polygon points="-45,15 45,15 35,-12 -35,-12" fill="#EA580C" stroke="#FED7AA" stroke-width="1.5" />
+      <rect x="-42" y="-22" width="84" height="26" rx="3" fill="#C2410C" stroke="#FDBA74" stroke-width="1.5" />
+      <line x1="-42" y1="-9" x2="42" y2="-9" stroke="#FEF3C7" stroke-width="2" />
+      <line x1="0" y1="-22" x2="0" y2="-9" stroke="#FEF3C7" stroke-width="2" />
+      <line x1="-20" y1="-9" x2="-20" y2="4" stroke="#FEF3C7" stroke-width="2" />
+      <line x1="20" y1="-9" x2="20" y2="4" stroke="#FEF3C7" stroke-width="2" />
+    </g>
+
+    <!-- 3D Emerald Bishop Piece -->
+    <g transform="translate(-145, -112)" filter="url(#pieceShadow)">
+      <ellipse cx="0" cy="8" rx="20" ry="8" fill="#15803D" stroke="#FFFFFF" stroke-width="2" />
+      <path d="M-14,6 C-14,-22 -8,-36 0,-44 C8,-36 14,-22 14,6 Z" fill="#22C55E" stroke="#FFFFFF" stroke-width="2.5" />
+      <circle cx="0" cy="-48" r="5" fill="#FDE047" stroke="#FFFFFF" stroke-width="1.5" />
+    </g>
+
+    <!-- 3D Amber Knight Piece (Side Profile) -->
+    <g transform="translate(142, -110)" filter="url(#pieceShadow)">
+      <ellipse cx="0" cy="8" rx="20" ry="8" fill="#B45309" stroke="#FFFFFF" stroke-width="2" />
+      <path d="M-14,6 L-10,-18 L-20,-22 L-16,-34 L-4,-44 L8,-48 L10,-38 C16,-30 16,-10 14,6 Z" fill="#FACC15" stroke="#FFFFFF" stroke-width="2.5" />
+    </g>
+
+    <!-- 3D Crimson Queen Piece -->
+    <g transform="translate(-192, -32)" filter="url(#pieceShadow)">
+      <ellipse cx="0" cy="10" rx="22" ry="9" fill="#B91C1C" stroke="#FFFFFF" stroke-width="2" />
+      <path d="M-16,8 L-20,-28 L-10,-16 L0,-34 L10,-16 L20,-28 L16,8 Z" fill="#EF4444" stroke="#FFFFFF" stroke-width="2.5" />
+      <circle cx="0" cy="-38" r="4.5" fill="#FDE047" />
+    </g>
+
+    <!-- 3D Cobalt Rook Piece -->
+    <g transform="translate(195, -30)" filter="url(#pieceShadow)">
+      <ellipse cx="0" cy="10" rx="22" ry="9" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="2" />
+      <path d="M-15,8 L-13,-22 L-18,-22 L-18,-34 L-10,-34 L-10,-28 L-4,-28 L-4,-34 L4,-34 L4,-28 L10,-28 L10,-34 L18,-34 L18,-22 L13,-22 L15,8 Z" fill="#3B82F6" stroke="#FFFFFF" stroke-width="2.5" />
+    </g>
+
+    <!-- White 3D X Elimination Markers -->
+    <g stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.9">
+      <line x1="-65" y1="-114" x2="-47" y2="-100" />
+      <line x1="-47" y1="-114" x2="-65" y2="-100" />
+      <line x1="35" y1="-114" x2="53" y2="-100" />
+      <line x1="53" y1="-114" x2="35" y2="-100" />
+      <line x1="-88" y1="-34" x2="-68" y2="-18" />
+      <line x1="-68" y1="-34" x2="-88" y2="-18" />
+    </g>
+  </g>
+
+  <!-- In-Game Bottom Daylight Toolbox & Controls Footer -->
+  <rect x="0" y="540" width="1200" height="135" fill="#FFFBEB" stroke="#FDE68A" stroke-width="2" />
+  <rect x="545" y="520" width="110" height="22" rx="6" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.5" />
+  <text x="600" y="535" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#475569">⌄ Hide Controls</text>
+
+  <!-- Row 1: Colored Piece Cards -->
+  <g transform="translate(305, 550)" font-family="system-ui, -apple-system, sans-serif" text-anchor="middle">
+    <rect x="0" y="0" width="100" height="72" rx="12" fill="#FFFFFF" stroke="#22C55E" stroke-width="3" />
+    <text x="50" y="34" font-size="26">♝</text>
+    <text x="50" y="52" font-size="12" font-weight="800" fill="#1E293B">Bishop</text>
+    <text x="50" y="66" font-size="10" font-weight="700" fill="#15803D">Emerald</text>
+
+    <g transform="translate(115, 0)">
+      <rect x="0" y="0" width="100" height="72" rx="12" fill="#FFFFFF" stroke="#FACC15" stroke-width="3" />
+      <text x="50" y="34" font-size="26">♞</text>
+      <text x="50" y="52" font-size="12" font-weight="800" fill="#1E293B">Knight</text>
+      <text x="50" y="66" font-size="10" font-weight="700" fill="#A16207">Amber</text>
+    </g>
+
+    <g transform="translate(230, 0)">
+      <rect x="0" y="0" width="100" height="72" rx="12" fill="#FFFFFF" stroke="#EF4444" stroke-width="3" />
+      <text x="50" y="34" font-size="26">♛</text>
+      <text x="50" y="52" font-size="12" font-weight="800" fill="#1E293B">Queen</text>
+      <text x="50" y="66" font-size="10" font-weight="700" fill="#B91C1C">Crimson</text>
+    </g>
+
+    <g transform="translate(345, 0)">
+      <rect x="0" y="0" width="100" height="72" rx="12" fill="#FFFFFF" stroke="#3B82F6" stroke-width="3" />
+      <text x="50" y="34" font-size="26">♜</text>
+      <text x="50" y="52" font-size="12" font-weight="800" fill="#1E293B">Rook</text>
+      <text x="50" y="66" font-size="10" font-weight="700" fill="#1D4ED8">Cobalt</text>
+    </g>
+
+    <g transform="translate(460, 0)">
+      <rect x="0" y="0" width="100" height="72" rx="12" fill="#FEF3C7" stroke="#F59E0B" stroke-width="3" />
+      <text x="50" y="34" font-size="26">♚</text>
+      <text x="50" y="52" font-size="12" font-weight="800" fill="#1E293B">King</text>
+      <text x="50" y="66" font-size="10" font-weight="700" fill="#7E22CE">Amethyst</text>
+    </g>
+  </g>
+
+  <!-- Row 2: In-Game Utility & Camera Bar -->
+  <g transform="translate(220, 634)" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700">
+    <rect x="0" y="0" width="95" height="26" rx="7" fill="#D1FAE5" stroke="#34D399" />
+    <text x="47" y="17" text-anchor="middle" fill="#065F46">× Auto-X: On</text>
+
+    <rect x="103" y="0" width="66" height="26" rx="7" fill="#FFFFFF" stroke="#FDE68A" />
+    <text x="136" y="17" text-anchor="middle" fill="#475569">Mark X</text>
+
+    <rect x="245" y="0" width="248" height="26" rx="7" fill="#FFFFFF" stroke="#FDE68A" />
+    <rect x="248" y="3" width="60" height="20" rx="5" fill="#FBBF24" />
+    <text x="278" y="17" text-anchor="middle" fill="#0F172A">3D Tilt</text>
+    <text x="342" y="17" text-anchor="middle" fill="#475569">Side View</text>
+    <text x="398" y="17" text-anchor="middle" fill="#475569">Top</text>
+    <text x="442" y="17" text-anchor="middle" fill="#475569">Iso</text>
+
+    <rect x="595" y="0" width="64" height="26" rx="7" fill="#FFFFFF" stroke="#FDE68A" />
+    <text x="627" y="17" text-anchor="middle" fill="#475569">↺ Reset</text>
+
+    <rect x="667" y="0" width="60" height="26" rx="7" fill="#FFFFFF" stroke="#FDE68A" />
+    <text x="697" y="17" text-anchor="middle" fill="#475569">Levels</text>
+  </g>
+</svg>

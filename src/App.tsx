@@ -504,9 +504,9 @@ export default function App() {
           }}
           className="text-base sm:text-xl font-extrabold tracking-tight text-slate-900 font-display whitespace-nowrap shrink-0 flex items-center gap-1"
         >
-          <span className="text-emerald-600">CHESS</span>
-          <span className="text-amber-500">DOKU</span>
-          <span className="text-blue-600">3D</span>
+          <span className="text-emerald-600">CHECK</span>
+          <span className="text-amber-500">MATE</span>
+          <span className="text-blue-600">X</span>
         </a>
 
         {/* Zone 2: 4 Concise Single-Line Text Nav Links (Always visible on both Mobile and Desktop!) */}
@@ -1070,7 +1070,7 @@ export default function App() {
             <div className="flex items-center justify-between pb-3 border-b border-amber-100">
               <div>
                 <h2 className="text-lg sm:text-xl font-bold text-slate-900 font-display">
-                  100 Chessdoku Campaign Levels
+                  100 CheckmateX Campaign Levels
                 </h2>
                 <p className="text-xs text-slate-500 mt-0.5 font-mono-num">
                   {completedLevelIds.filter((id) => id <= 100).length}/100
@@ -1164,7 +1164,7 @@ export default function App() {
             <div className="flex items-center justify-between pb-4 border-b border-amber-100">
               <div>
                 <h2 className="text-xl font-bold text-slate-900 font-display">
-                  Custom Chessdoku Generator
+                  Custom CheckmateX Generator
                 </h2>
                 <p className="text-xs text-slate-500 mt-0.5">
                   Procedurally generate an unlimited number of guaranteed
@@ -1243,7 +1243,7 @@ export default function App() {
             <div className="flex items-center justify-between pb-3 border-b border-amber-100">
               <div>
                 <h2 className="text-lg sm:text-xl font-bold text-slate-900 font-display">
-                  How to Play Chessdoku 3D
+                  How to Play CheckmateX
                 </h2>
                 <p className="text-xs text-slate-500 mt-0.5">
                   Hover or touch any piece in the bottom tray to inspect its 5×5
