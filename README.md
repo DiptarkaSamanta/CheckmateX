@@ -12,7 +12,7 @@
 
 | 3D Interactive Board & Piece Tray | Color Territories & Brick Walls |
 | :---: | :---: |
-| ![Chessdoku 3D Gameplay](./public/assets/aistudio/image_b000be61.png) | ![Chessdoku Concept](./public/assets/aistudio/images_a9f1b068.jpg) |
+| ![Chessdoku 3D Banner](./public/assets/aistudio/images_4719b32f.jpg) | ![Chessdoku Concept](./public/assets/aistudio/images_a9f1b068.jpg) |
 
 ---
 
