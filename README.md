@@ -1,5 +1,23 @@
 # Chessdoku 3D ♟️🌈
 
+[![Play Live on GitHub Pages](https://img.shields.io/badge/🎮_PLAY_LIVE_GAME-diptarkasamanta.github.io%2FCheckmateX-10B981?style=for-the-badge)](https://diptarkasamanta.github.io/CheckmateX/)
+
+👉 **Play the Live Game Here:** **[https://diptarkasamanta.github.io/CheckmateX/](https://diptarkasamanta.github.io/CheckmateX/)**
+
+---
+
+## 🖼️ In-Game Preview
+
+![Chessdoku 3D Daylight Park Preview](./public/assets/chessdoku-preview.svg)
+
+| 3D Interactive Board & Piece Tray | Color Territories & Brick Walls |
+| :---: | :---: |
+| ![Chessdoku 3D Gameplay](./public/assets/aistudio/image_b000be61.png) | ![Chessdoku Concept](./public/assets/aistudio/images_a9f1b068.jpg) |
+
+---
+
+## 📖 About the Game
+
 **Chessdoku 3D** is an interactive 3D chess-logic puzzle game built with **React**, **Three.js**, **TypeScript**, and **Tailwind CSS**. Every colored territory on the board belongs to a specific colored chess piece (`King`, `Queen`, `Rook`, `Bishop`, `Knight`, or `Pawn`), and your goal is to place each piece into its matching colored territory so that **no piece can attack any other piece**.
 
 ---
@@ -33,28 +51,11 @@
 
 ---
 
-## 🌐 How to Play This Game Live on GitHub (GitHub Pages)
+## 🌐 Deploying & Playing on GitHub Pages
 
-This project is pre-configured with relative asset paths (`base: './'`) and an automated GitHub Actions deployment workflow (`.github/workflows/deploy.yml`) so you can play it directly in your browser on a **GitHub Pages** website (`https://<your-username>.github.io/<repo-name>/`).
+The game is live at **[https://diptarkasamanta.github.io/CheckmateX/](https://diptarkasamanta.github.io/CheckmateX/)**.
 
-### Step-by-Step Guide to Host & Play on GitHub
-
-1. **Push or Upload the Project to GitHub**:
-   - Export or download this project from AI Studio (or push directly to a new GitHub repository named e.g. `chessdoku-3d`).
-   - Make sure the `.github/workflows/deploy.yml` file is included in your repository on the `main` (or `master`) branch.
-2. **Enable GitHub Pages in Your Repository**:
-   - Open your repository on **github.com**.
-   - Click **Settings** (top tab bar) → **Pages** (left sidebar).
-   - Under **Build and deployment** → **Source**, select **GitHub Actions** from the dropdown menu.
-3. **Wait ~60 Seconds for the Automatic Build**:
-   - Click the **Actions** tab at the top of your GitHub repository.
-   - You will see the **"Deploy Chessdoku 3D to GitHub Pages"** workflow running (if it hasn't run yet, click **Deploy Chessdoku 3D to GitHub Pages** → **Run workflow**).
-4. **Play Your Game Live!**:
-   - Once the workflow turns green, GitHub will display your live playable URL under **Settings → Pages** (and on the Actions deployment card):
-     ```text
-     https://<your-github-username>.github.io/<your-repo-name>/
-     ```
-   - Open that link on any desktop or mobile browser to play **Chessdoku 3D**!
+Both `package-lock.json` and `.github/workflows/deploy.yml` are included in the repository so GitHub Actions automatically builds and deploys the `dist/` bundle to GitHub Pages on every push to `main`.
 
 ---
 
