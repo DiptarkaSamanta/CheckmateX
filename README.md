@@ -8,7 +8,7 @@
 
 ## 🖼️ In-Game Preview
 
-![CheckmateX In-Game View](./public/assets/checkmatex-gameplay.svg)
+![CheckmateX In-Game View](./public/assets/aistudio/image_078a242f.png)
 
 ---
 
