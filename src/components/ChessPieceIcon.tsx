@@ -66,18 +66,20 @@ export const ChessPieceIcon: React.FC<ChessPieceIconProps> = ({
       case 'knight':
         return (
           <g>
-            {/* Classic Staunton Horse Head & Arched Neck Side Profile */}
+            {/* Tournament Staunton Horse Head, Twin Ears, Sculpted Muzzle & Arched Mane */}
             <path
-              d="M19 8.5l3.5-3 2 3.5c6.5 1.5 10.5 7.5 10.5 15.5 0 4.5-1.5 8.5-3.5 11.5H36a2 2 0 0 1 2 2v3.5A1.5 1.5 0 0 1 36.5 43h-25A1.5 1.5 0 0 1 10 41.5V38a2 2 0 0 1 2-2h2.5c.5-4.5 2.5-8.5 5.5-11.5l-1.5-1c-2.5 1.5-5 2-6.5.5-1.5-1.5-1-4.5 1.5-7 2.5-2.5 4.5-4.5 5.5-8.5z"
+              d="M14 36c.4-5 2.4-9.5 6-12.5-2 .6-4.4 1.2-6.5 1-1.6-.2-2.6-1.4-2-2.6l3.2-.8c-1.8-.3-3.2-1.4-3-3 .2-1.8 2.2-3.4 4.8-5.2 2-1.4 3.5-3 4.5-5.2L22.8 5l1.6 3.6 2.4-2.2 1.2 3.6c6.8 2.6 9.8 11.4 5.6 26H36a2 2 0 0 1 2 2v3.5A1.5 1.5 0 0 1 36.5 43h-25A1.5 1.5 0 0 1 10 41.5V38a2 2 0 0 1 2-2h2z"
               fill={theme.tileHex}
               stroke="#FFFFFF"
-              strokeWidth="3.2"
+              strokeWidth="3.1"
               strokeLinejoin="round"
             />
-            {/* Horse eye, nostril, jawline & base collar */}
-            <circle cx="18.5" cy="14.5" r="1.6" fill="#FFFFFF" />
+            {/* Expressive horse eye & flared nostril */}
+            <circle cx="20.2" cy="14.2" r="1.65" fill="#FFFFFF" />
+            <circle cx="14.4" cy="18.6" r="1.05" fill="#FFFFFF" />
+            {/* Flowing mane contour, cheek curve & Staunton base pedestal rings */}
             <path
-              d="M27.5 13c2.5 3 3.5 7.5 2.5 13M14 36.5h20"
+              d="M28.2 12.2c4.2 3.6 5.2 10.8 2.2 19.8M20 23.5c2.2-1.2 3.8-3.2 4.2-5.5M14 36.5h20M12.5 40h23"
               stroke="#FFFFFF"
               strokeWidth="2"
               strokeLinecap="round"

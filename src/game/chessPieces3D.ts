@@ -199,57 +199,188 @@ export function createChessPiece3D(
     }
 
     case 'knight': {
-      // Pedestal step (Part 4)
-      const stepGeo = new THREE.CylinderGeometry(0.18, 0.21, 0.14, 24);
-      const stepMesh = new THREE.Mesh(stepGeo, secondaryMat);
-      stepMesh.position.y = 0.31;
+      // Turned Staunton pedestal collar (Part 4)
+      const neckBasePts = [
+        new THREE.Vector2(0.21, 0.24),
+        new THREE.Vector2(0.17, 0.31),
+        new THREE.Vector2(0.19, 0.37),
+        new THREE.Vector2(0.0, 0.37),
+      ];
+      const stepMesh = new THREE.Mesh(
+        new THREE.LatheGeometry(neckBasePts, 28),
+        primaryMat,
+      );
       stepMesh.castShadow = !isGhost;
+      stepMesh.receiveShadow = !isGhost;
       group.add(stepMesh);
 
-      // Extruded Horse Head & Neck Silhouette (Part 5)
-      const shape = new THREE.Shape();
-      shape.moveTo(-0.14, 0.0);
-      shape.lineTo(0.14, 0.0);
-      shape.bezierCurveTo(0.18, 0.18, 0.12, 0.34, 0.21, 0.44); // Chest to snout
-      shape.lineTo(0.24, 0.48); // Nose tip
-      shape.lineTo(0.19, 0.56); // Upper muzzle
-      shape.lineTo(0.07, 0.6); // Forehead
-      shape.lineTo(0.09, 0.72); // Front ear tip
-      shape.lineTo(0.0, 0.66); // Ear notch
-      shape.bezierCurveTo(-0.14, 0.62, -0.22, 0.42, -0.19, 0.2); // Arched mane
-      shape.lineTo(-0.14, 0.0);
+      // Upper pedestal gold collar ring (Part 5)
+      const knightCollarGeo = new THREE.TorusGeometry(0.185, 0.02, 12, 28);
+      knightCollarGeo.rotateX(Math.PI / 2);
+      const knightCollarMesh = new THREE.Mesh(knightCollarGeo, trimMat);
+      knightCollarMesh.position.y = 0.365;
+      group.add(knightCollarMesh);
 
+      // Wrapper group for the sculpted horse head sitting at y = 0.365
+      const horseGroup = new THREE.Group();
+      horseGroup.position.set(0, 0.365, 0);
+      // Slight 3/4 turn toward the camera so both the profile and the 3D eyes/muzzle are prominent
+      horseGroup.rotation.y = 0.14;
+
+      // Anatomical Staunton Horse Head, Muscular Chest, Undercut Jaw, Mouth Cleft & Muzzle (Part 6)
+      const shape = new THREE.Shape();
+      shape.moveTo(-0.15, 0.0);
+      shape.lineTo(0.15, 0.0);
+      // Proudly curved stallion chest up to the throat latch undercut
+      shape.bezierCurveTo(0.22, 0.1, 0.21, 0.25, 0.07, 0.36);
+      // Lower jawbone sweeping forward to the chin
+      shape.bezierCurveTo(0.14, 0.33, 0.22, 0.29, 0.28, 0.31);
+      // Carved Staunton open-mouth cleft between lower lip and upper muzzle
+      shape.lineTo(0.22, 0.35);
+      shape.lineTo(0.3, 0.37);
+      // Rounded muzzle & nose tip
+      shape.bezierCurveTo(0.34, 0.39, 0.34, 0.44, 0.29, 0.47);
+      // Classical nasal bridge up to the forehead
+      shape.bezierCurveTo(0.22, 0.51, 0.15, 0.56, 0.08, 0.63);
+      // Poll / crown between the ears
+      shape.bezierCurveTo(0.03, 0.67, -0.04, 0.67, -0.09, 0.63);
+      // Sweeping arched stallion neck down to the pedestal
+      shape.bezierCurveTo(-0.22, 0.54, -0.24, 0.33, -0.18, 0.14);
+      shape.bezierCurveTo(-0.16, 0.06, -0.15, 0.02, -0.15, 0.0);
+
+      // With depth = 0.10 and bevelThickness = 0.045, total Z span is [-0.045, 0.145] (center = 0.05, half-thickness = 0.095)
       const extrudeSettings: THREE.ExtrudeGeometryOptions = {
         steps: 1,
-        depth: 0.16,
+        depth: 0.1,
+        curveSegments: 28,
         bevelEnabled: true,
-        bevelThickness: 0.04,
-        bevelSize: 0.035,
-        bevelSegments: 4,
+        bevelThickness: 0.045,
+        bevelSize: 0.038,
+        bevelSegments: 6,
       };
       const horseGeo = new THREE.ExtrudeGeometry(shape, extrudeSettings);
-      horseGeo.center();
+      horseGeo.translate(0, 0, -0.05);
       const horseMesh = new THREE.Mesh(horseGeo, primaryMat);
-      horseMesh.position.set(0, 0.72, 0);
-      // Keep the horse head in side profile facing left/right so the side silhouette is clearly visible!
-      horseMesh.rotation.y = -0.2;
       horseMesh.castShadow = !isGhost;
-      group.add(horseMesh);
+      horseMesh.receiveShadow = !isGhost;
+      horseGroup.add(horseMesh);
 
-      // Gold Mane Crest Ridge along the back of the arched neck (Part 6)
-      const crestGeo = new THREE.BoxGeometry(0.08, 0.38, 0.05);
-      const crestMesh = new THREE.Mesh(crestGeo, trimMat);
-      crestMesh.position.set(-0.15, 0.74, 0.03);
-      crestMesh.rotation.z = -0.22;
-      group.add(crestMesh);
+      // Sculpted Wavy Gold Mane Crest wrapping the arched back of the neck (Part 7)
+      const maneShape = new THREE.Shape();
+      maneShape.moveTo(-0.07, 0.64);
+      maneShape.bezierCurveTo(-0.16, 0.66, -0.25, 0.6, -0.23, 0.51);
+      maneShape.bezierCurveTo(-0.28, 0.47, -0.28, 0.39, -0.24, 0.34);
+      maneShape.bezierCurveTo(-0.28, 0.29, -0.27, 0.21, -0.22, 0.16);
+      maneShape.bezierCurveTo(-0.25, 0.11, -0.23, 0.04, -0.15, 0.02);
+      maneShape.lineTo(-0.12, 0.04);
+      maneShape.bezierCurveTo(-0.16, 0.22, -0.15, 0.46, -0.05, 0.61);
+      maneShape.closePath();
 
-      // Expressive Metallic Eyes on both sides of the horse head (Parts 7 & 8)
-      const eyeGeo = new THREE.SphereGeometry(0.028, 12, 12);
-      const leftEye = new THREE.Mesh(eyeGeo, trimMat);
-      leftEye.position.set(0.06, 0.86, 0.1);
-      const rightEye = new THREE.Mesh(eyeGeo, trimMat);
-      rightEye.position.set(0.06, 0.86, -0.1);
-      group.add(leftEye, rightEye);
+      const maneGeo = new THREE.ExtrudeGeometry(maneShape, {
+        steps: 1,
+        depth: 0.09,
+        curveSegments: 20,
+        bevelEnabled: true,
+        bevelThickness: 0.032,
+        bevelSize: 0.022,
+        bevelSegments: 4,
+      });
+      maneGeo.translate(0, 0, -0.045);
+      const maneMesh = new THREE.Mesh(maneGeo, trimMat);
+      maneMesh.castShadow = !isGhost;
+      horseGroup.add(maneMesh);
+
+      // 3D Anatomical Cheekbones (Masseter Jowls) emerging past z = ±0.095 (Parts 8 & 9)
+      const cheekGeo = new THREE.SphereGeometry(0.086, 20, 16);
+      cheekGeo.scale(1.15, 0.98, 0.62);
+      const leftCheek = new THREE.Mesh(cheekGeo, primaryMat);
+      leftCheek.position.set(0.04, 0.44, 0.068);
+      const rightCheek = new THREE.Mesh(cheekGeo, primaryMat);
+      rightCheek.position.set(0.04, 0.44, -0.068);
+      horseGroup.add(leftCheek, rightCheek);
+
+      // Supraorbital Brow Ridges above the Eyes (Parts 10 & 11)
+      const browGeo = new THREE.SphereGeometry(0.036, 14, 12);
+      browGeo.scale(1.35, 0.55, 0.65);
+      const leftBrow = new THREE.Mesh(browGeo, primaryMat);
+      leftBrow.position.set(0.088, 0.558, 0.092);
+      leftBrow.rotation.z = -0.35;
+      const rightBrow = new THREE.Mesh(browGeo, primaryMat);
+      rightBrow.position.set(0.088, 0.558, -0.092);
+      rightBrow.rotation.z = -0.35;
+      horseGroup.add(leftBrow, rightBrow);
+
+      // Realistic Multi-Part 3D Horse Eyes (Parts 12..17):
+      // 1) Ivory Sclera / Eyelid Socket Ring clearly visible outside the head surface (z = ±0.095)
+      const scleraGeo = new THREE.CylinderGeometry(0.036, 0.038, 0.022, 20);
+      scleraGeo.rotateX(Math.PI / 2);
+      const leftSclera = new THREE.Mesh(scleraGeo, whitePedestalMat);
+      leftSclera.position.set(0.092, 0.525, 0.092);
+      const rightSclera = new THREE.Mesh(scleraGeo, whitePedestalMat);
+      rightSclera.position.set(0.092, 0.525, -0.092);
+      horseGroup.add(leftSclera, rightSclera);
+
+      // 2) Glossy Dark Obsidian Eyeball (Iris & Pupil) protruding out to z = ±0.125
+      const pupilMat = new THREE.MeshPhysicalMaterial({
+        color: new THREE.Color('#0F172A'),
+        roughness: 0.06,
+        metalness: 0.1,
+        clearcoat: 1.0,
+        transparent: isGhost,
+        opacity: isGhost ? 0.85 : 1.0,
+      });
+      const eyeGeo = new THREE.SphereGeometry(0.027, 16, 16);
+      const leftEye = new THREE.Mesh(eyeGeo, pupilMat);
+      leftEye.position.set(0.095, 0.525, 0.102);
+      const rightEye = new THREE.Mesh(eyeGeo, pupilMat);
+      rightEye.position.set(0.095, 0.525, -0.102);
+      horseGroup.add(leftEye, rightEye);
+
+      // 3) Bright Specular Eye Catchlight Dot
+      const glintGeo = new THREE.SphereGeometry(0.01, 10, 10);
+      const leftGlint = new THREE.Mesh(glintGeo, whitePedestalMat);
+      leftGlint.position.set(0.103, 0.533, 0.122);
+      const rightGlint = new THREE.Mesh(glintGeo, whitePedestalMat);
+      rightGlint.position.set(0.103, 0.533, -0.122);
+      horseGroup.add(leftGlint, rightGlint);
+
+      // Twin Alert Pointed 3D Horse Ears with Recessed Inner Ear Hollows (Parts 18..21)
+      const earGeo = new THREE.ConeGeometry(0.046, 0.16, 18);
+      const innerEarGeo = new THREE.ConeGeometry(0.025, 0.11, 14);
+
+      const leftEar = new THREE.Mesh(earGeo, primaryMat);
+      leftEar.position.set(0.015, 0.7, 0.062);
+      leftEar.rotation.z = -0.3;
+      leftEar.rotation.x = 0.16;
+      leftEar.castShadow = !isGhost;
+
+      const leftInnerEar = new THREE.Mesh(innerEarGeo, secondaryMat);
+      leftInnerEar.position.set(0.028, 0.7, 0.062);
+      leftInnerEar.rotation.z = -0.3;
+      leftInnerEar.rotation.x = 0.16;
+
+      const rightEar = new THREE.Mesh(earGeo, primaryMat);
+      rightEar.position.set(0.015, 0.7, -0.062);
+      rightEar.rotation.z = -0.3;
+      rightEar.rotation.x = -0.16;
+      rightEar.castShadow = !isGhost;
+
+      const rightInnerEar = new THREE.Mesh(innerEarGeo, secondaryMat);
+      rightInnerEar.position.set(0.028, 0.7, -0.062);
+      rightInnerEar.rotation.z = -0.3;
+      rightInnerEar.rotation.x = -0.16;
+
+      horseGroup.add(leftEar, leftInnerEar, rightEar, rightInnerEar);
+
+      // Flared Sculpted Nostrils protruding on both sides of the Muzzle (Parts 22 & 23)
+      const nostrilGeo = new THREE.SphereGeometry(0.022, 14, 14);
+      const leftNostril = new THREE.Mesh(nostrilGeo, secondaryMat);
+      leftNostril.position.set(0.255, 0.425, 0.082);
+      const rightNostril = new THREE.Mesh(nostrilGeo, secondaryMat);
+      rightNostril.position.set(0.255, 0.425, -0.082);
+      horseGroup.add(leftNostril, rightNostril);
+
+      group.add(horseGroup);
       break;
     }
 

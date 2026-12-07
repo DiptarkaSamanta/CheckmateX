@@ -1,6 +1,12 @@
 // Procedural Web Audio API sound effects + looping CheckmateX Theme music
 
-const THEME_MUSIC_URL = `${import.meta.env.BASE_URL}assets/aistudio/CheckmateX_Theme.mp3`;
+const BASE_PATH =
+  typeof import.meta !== 'undefined' &&
+  import.meta.env &&
+  import.meta.env.BASE_URL
+    ? import.meta.env.BASE_URL
+    : './';
+const THEME_MUSIC_URL = `${BASE_PATH}assets/aistudio/CheckmateX_Theme.mp3`;
 
 class SoundManager {
   private ctx: AudioContext | null = null;

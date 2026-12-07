@@ -294,23 +294,88 @@ export function getAttackedCells(
 }
 
 /**
+ * Fast O(1) / single-ray line-of-sight check without allocating any arrays or objects.
+ * Returns true if a piece of `type` at (r1, c1) attacks (r2, c2) on `grid`.
+ */
+export function canPieceAttackTarget(
+  type: PieceType,
+  r1: number,
+  c1: number,
+  r2: number,
+  c2: number,
+  grid: CellRegion[][],
+): boolean {
+  const dr = r2 - r1;
+  const dc = c2 - c1;
+  if (dr === 0 && dc === 0) return false;
+  const adr = dr < 0 ? -dr : dr;
+  const adc = dc < 0 ? -dc : dc;
+
+  switch (type) {
+    case 'pawn':
+      return dr === -1 && adc === 1;
+    case 'king':
+      return adr <= 1 && adc <= 1;
+    case 'knight':
+      return (adr === 2 && adc === 1) || (adr === 1 && adc === 2);
+    case 'rook': {
+      if (dr !== 0 && dc !== 0) return false;
+      const stepR = dr === 0 ? 0 : dr > 0 ? 1 : -1;
+      const stepC = dc === 0 ? 0 : dc > 0 ? 1 : -1;
+      let r = r1 + stepR;
+      let c = c1 + stepC;
+      while (r !== r2 || c !== c2) {
+        if (grid[r][c] === 'brick') return false;
+        r += stepR;
+        c += stepC;
+      }
+      return true;
+    }
+    case 'bishop': {
+      if (adr !== adc) return false;
+      const stepR = dr > 0 ? 1 : -1;
+      const stepC = dc > 0 ? 1 : -1;
+      let r = r1 + stepR;
+      let c = c1 + stepC;
+      while (r !== r2 || c !== c2) {
+        if (grid[r][c] === 'brick') return false;
+        r += stepR;
+        c += stepC;
+      }
+      return true;
+    }
+    case 'queen': {
+      if (dr !== 0 && dc !== 0 && adr !== adc) return false;
+      const stepR = dr === 0 ? 0 : dr > 0 ? 1 : -1;
+      const stepC = dc === 0 ? 0 : dc > 0 ? 1 : -1;
+      let r = r1 + stepR;
+      let c = c1 + stepC;
+      while (r !== r2 || c !== c2) {
+        if (grid[r][c] === 'brick') return false;
+        r += stepR;
+        c += stepC;
+      }
+      return true;
+    }
+  }
+}
+
+/**
  * Checks if two placed pieces attack each other (either A attacks B or B attacks A).
  */
 export function doPiecesConflict(
   a: { type: PieceType; row: number; col: number },
   b: { type: PieceType; row: number; col: number },
-  size: number,
+  _size: number,
   grid: CellRegion[][],
 ): { conflicts: boolean; attackerIsA: boolean } {
   if (a.row === b.row && a.col === b.col) {
     return { conflicts: true, attackerIsA: true };
   }
-  const attacksA = getAttackedCells(a.type, a.row, a.col, size, grid);
-  if (attacksA.some((cell) => cell.row === b.row && cell.col === b.col)) {
+  if (canPieceAttackTarget(a.type, a.row, a.col, b.row, b.col, grid)) {
     return { conflicts: true, attackerIsA: true };
   }
-  const attacksB = getAttackedCells(b.type, b.row, b.col, size, grid);
-  if (attacksB.some((cell) => cell.row === a.row && cell.col === a.col)) {
+  if (canPieceAttackTarget(b.type, b.row, b.col, a.row, a.col, grid)) {
     return { conflicts: true, attackerIsA: false };
   }
   return { conflicts: false, attackerIsA: false };
@@ -444,17 +509,15 @@ export function solveChessdoku(
     const piece = orderedPieces[idx];
     const candidates = candidatesByColor.get(piece.color) || [];
 
-    for (const cell of candidates) {
-      // Check if placing `piece` at `cell` conflicts with any already placed piece
+    for (let i = 0; i < candidates.length; i++) {
+      const cell = candidates[i];
       let conflict = false;
-      for (const existing of currentPlaced) {
+      for (let j = 0; j < currentPlaced.length; j++) {
+        const existing = currentPlaced[j];
         if (
-          doPiecesConflict(
-            { type: piece.type, row: cell.row, col: cell.col },
-            existing,
-            size,
-            grid,
-          ).conflicts
+          (cell.row === existing.row && cell.col === existing.col) ||
+          canPieceAttackTarget(piece.type, cell.row, cell.col, existing.row, existing.col, grid) ||
+          canPieceAttackTarget(existing.type, existing.row, existing.col, cell.row, cell.col, grid)
         ) {
           conflict = true;
           break;
