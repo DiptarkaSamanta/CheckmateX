@@ -1,0 +1,6 @@
+{
+  "name": "Chessdoku 3D",
+  "description": "An interactive 3D colorful Chessdoku logic puzzle game where each colored chess piece must be placed in its matching region without attacking any other piece.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
