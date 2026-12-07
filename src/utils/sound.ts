@@ -20,9 +20,19 @@ class SoundManager {
     if (this.bgm || typeof window === 'undefined') return;
     try {
       const audio = new Audio(THEME_MUSIC_URL);
+      let triedFallback = false;
       audio.loop = true;
       audio.volume = 0.45;
       audio.preload = 'auto';
+      audio.addEventListener('error', () => {
+        if (!triedFallback) {
+          triedFallback = true;
+          audio.src = './public/assets/aistudio/CheckmateX_Theme.mp3';
+          if (!this._muted) {
+            audio.play().catch(() => {});
+          }
+        }
+      });
       audio.addEventListener('play', () => {
         this._musicPlaying = true;
       });

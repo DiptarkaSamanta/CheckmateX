@@ -5,17 +5,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>CheckmateX</title>
     <meta name="description" content="An interactive 3D colorful CheckmateX logic puzzle game where each colored chess piece must be placed in its matching region without attacking any other piece." />
-    <meta property="og:title" content="CheckmateX" />
-    <meta property="og:description" content="An interactive 3D colorful CheckmateX logic puzzle game where each colored chess piece must be placed in its matching region without attacking any other piece." />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script type="module" crossorigin src="./assets/index-CERC-0Uk.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DJ5UrT3X.css">
+    <link rel="stylesheet" href="../public/game-static.css" />
+    <link rel="stylesheet" href="./game-static.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "react": "https://esm.sh/react@19.0.0",
+          "react-dom": "https://esm.sh/react-dom@19.0.0",
+          "react-dom/client": "https://esm.sh/react-dom@19.0.0/client",
+          "react/jsx-runtime": "https://esm.sh/react@19.0.0/jsx-runtime",
+          "three": "https://esm.sh/three@0.174.0",
+          "three/addons/": "https://esm.sh/three@0.174.0/examples/jsm/",
+          "lucide-react": "https://esm.sh/lucide-react@0.475.0?external=react",
+          "canvas-confetti": "https://esm.sh/canvas-confetti@1.9.3"
+        }
+      }
+    </script>
   </head>
   <body class="bg-sky-100 text-slate-800 antialiased selection:bg-amber-400 selection:text-slate-950 overflow-hidden">
     <div id="root"></div>
+    <script type="module" src="../public/game-static.js"></script>
   </body>
 </html>

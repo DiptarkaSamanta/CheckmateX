@@ -12,9 +12,42 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script type="importmap">
+      {
+        "imports": {
+          "react": "https://esm.sh/react@19.0.0",
+          "react-dom": "https://esm.sh/react-dom@19.0.0",
+          "react-dom/client": "https://esm.sh/react-dom@19.0.0/client",
+          "react/jsx-runtime": "https://esm.sh/react@19.0.0/jsx-runtime",
+          "three": "https://esm.sh/three@0.174.0",
+          "three/addons/": "https://esm.sh/three@0.174.0/examples/jsm/",
+          "lucide-react": "https://esm.sh/lucide-react@0.475.0?external=react",
+          "canvas-confetti": "https://esm.sh/canvas-confetti@1.9.3"
+        }
+      }
+    </script>
   </head>
   <body class="bg-sky-100 text-slate-800 antialiased selection:bg-amber-400 selection:text-slate-950 overflow-hidden">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+      // Automatic fallback when GitHub Pages serves raw repository root without a build step
+      window.addEventListener('DOMContentLoaded', function () {
+        setTimeout(function () {
+          var root = document.getElementById('root');
+          if (root && root.children.length === 0 && window.location.hostname.endsWith('github.io')) {
+            var link = document.createElement('link');
+            link.rel = 'stylesheet';
+            link.href = './public/game-static.css';
+            document.head.appendChild(link);
+
+            var script = document.createElement('script');
+            script.type = 'module';
+            script.src = './public/game-static.js';
+            document.body.appendChild(script);
+          }
+        }, 400);
+      });
+    </script>
   </body>
 </html>

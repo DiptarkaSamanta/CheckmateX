@@ -26,15 +26,24 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Prepare static site bundle
+        run: |
+          mkdir -p _site/public/assets/aistudio _site/docs
+          cp index.html _site/index.html
+          cp -r public/* _site/public/
+          cp -r public/assets _site/assets
+          cp index.html _site/docs/index.html
+          cp -r public/* _site/docs/
+
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
         with:
           enablement: true
 
-      - name: Upload static HTML folder (./docs)
+      - name: Upload static site artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: './docs'
+          path: './_site'
 
       - name: Deploy to GitHub Pages
         id: deployment
